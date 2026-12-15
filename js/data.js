@@ -1,0 +1,227 @@
+/* Данные салона и прайс. Цены — с прайс-листа салона, в донгах: [от, до]. */
+window.SALON = {
+  phone: "+84819007079",
+  phoneText: "+84 819 007 079",
+  zalo: "https://zalo.me/84819007079",
+  instagram: "https://www.instagram.com/camhao_02/",
+  threads: "https://www.threads.com/@camhao_02",
+  facebook: "https://www.facebook.com/share/1C32NcV1jS/",
+  address: "Lô 05, đường B8, KĐT VCN Phước Long 2, Nha Trang",
+  lat: 12.2169116,
+  lng: 109.1818336,
+  open: 9 * 60,
+  close: 20 * 60,
+  reviews: 93,
+  reviewsUrl: "https://www.google.com/maps/place/Nail+%26+Spa+Hao+Aura/@12.2169116,109.1818336,17z/data=!4m8!3m7!1s0x31705d002b5d7917:0xce6678dd2a0f61c8!8m2!3d12.2169116!4d109.1818336!9m1!1b1",
+  /* Когда подключим таблицу, сюда впишем адрес веб-приложения. */
+  endpoint: ""
+};
+
+/* n: название, d: описание [ru, vi, en, ko]; pos: какая часть фото видна в квадрате */
+window.CATALOG = [
+  {
+    id: "hair", photo: "wash-deep",
+    title: ["Волосы и кожа головы", "Tóc và da đầu", "Hair & scalp", "헤어 · 두피"],
+    note: ["Расслабление от макушки до кончиков", "Thư giãn từ đỉnh đầu đến ngọn tóc", "Relaxation from roots to tips", "두피부터 머리끝까지 편안하게"],
+    groups: [{ view: "cards", items: [
+      { id: "stones", p: [149000], img: "stones", pos: "50% 55%",
+        n: ["Уход за головой, шеей и плечами с горячими камнями", "Gội dưỡng sinh đầu, cổ, vai gáy với đá nóng", "Hot stone head, neck & shoulder care", "핫스톤 두피 · 목 · 어깨 케어"],
+        d: ["Глубокий оздоровительный уход за кожей головы с массажем шеи и плеч тёплыми камнями.", "Chăm sóc da đầu chuyên sâu, massage cổ vai gáy bằng đá ấm.", "Deep scalp care with a warm stone massage for neck and shoulders.", "따뜻한 스톤으로 목과 어깨를 풀어주는 두피 집중 케어."] },
+      { id: "wash-deep", p: [99000], img: "wash-deep", pos: "55% 50%",
+        n: ["Глубокое мытьё головы", "Gội đầu chuyên sâu", "Deep cleansing hair wash", "딥 클렌징 샴푸"],
+        d: ["Тщательно очищает кожу головы и волосы, с неторопливым массажем.", "Làm sạch kỹ da đầu và tóc, kèm massage nhẹ nhàng.", "A thorough cleanse of scalp and hair with an unhurried massage.", "두피와 모발을 꼼꼼히 씻고 여유롭게 마사지합니다."] },
+      { id: "wash-relax", p: [69000], img: "wash-relax", pos: "45% 55%",
+        n: ["Расслабляющее мытьё головы", "Gội đầu thư giãn", "Relaxing hair wash", "릴랙싱 샴푸"],
+        d: ["Мягкое мытьё и массаж головы, чтобы выдохнуть после долгого дня.", "Gội nhẹ và massage đầu, thư giãn sau ngày dài.", "A gentle wash and head massage to unwind after a long day.", "긴 하루의 피로를 푸는 부드러운 샴푸와 두피 마사지."] },
+      { id: "cold-care", p: [100000], img: "cold-care", pos: "45% 50%",
+        n: ["Холодный уход для волос", "Hấp lạnh dưỡng tóc", "Cold hair treatment", "헤어 쿨 트리트먼트"],
+        d: ["Питательный уход без нагрева: волосы мягче и лучше расчёсываются.", "Hấp dưỡng không nhiệt, tóc mềm và dễ chải.", "A heat-free nourishing treatment for softer, easier-to-comb hair.", "열 없이 영양을 채워 부드럽게 정돈합니다."] },
+      { id: "blackheads", p: [30000], img: "blackheads", pos: "50% 40%",
+        n: ["Очищение от чёрных точек", "Hút mụn đầu đen", "Blackhead cleansing", "블랙헤드 제거"],
+        d: ["Бережно очищает нос и Т-зону от чёрных точек.", "Làm sạch mụn đầu đen vùng mũi và chữ T.", "Gently clears blackheads from the nose and T-zone.", "코와 T존의 블랙헤드를 부드럽게 제거합니다."] },
+      { id: "shave", p: [20000], img: "shave", pos: "52% 50%",
+        n: ["Бритьё лица", "Cạo lông mặt", "Face shaving", "얼굴 솜털 면도"],
+        d: ["Убирает пушковые волоски, кожа становится гладкой.", "Cạo sạch lông tơ, da mịn màng.", "Removes peach fuzz and leaves the skin smooth.", "솜털을 정리해 피부가 매끈해집니다."] },
+      { id: "mask", p: [25000], img: "mask", pos: "55% 30%",
+        n: ["Маска для лица", "Đắp mặt nạ", "Face mask", "얼굴 마스크팩"],
+        d: ["Увлажняющая маска, пока занимаются волосами или ногтями.", "Mặt nạ dưỡng ẩm trong lúc làm tóc hoặc móng.", "A hydrating mask while your hair or nails are being done.", "헤어·네일 시술 중에 받는 수분 마스크."] },
+      { id: "scrub", p: [15000], img: "scrub", pos: "45% 40%",
+        n: ["Отшелушивание кожи", "Tẩy tế bào chết", "Exfoliation", "각질 제거"],
+        d: ["Мягко снимает ороговевшие клетки, кожа выглядит свежее.", "Lấy đi tế bào chết nhẹ nhàng, da tươi sáng hơn.", "Lifts away dead cells for fresher-looking skin.", "묵은 각질을 부드럽게 제거해 피부가 화사해집니다."] }
+    ] }]
+  },
+  {
+    id: "nails", photo: "cat-hands",
+    title: ["Маникюр и педикюр", "Nail tay và chân", "Manicure & pedicure", "네일 · 페디큐어"],
+    note: ["Внимание к каждой детали", "Chăm chút từng chi tiết", "Care in every detail", "디테일까지 꼼꼼하게"],
+    groups: [
+      { view: "cards", title: ["Комплексы", "Combo", "Sets", "패키지"], items: [
+        { id: "cat-strong", p: [250000], img: "cat-strong",
+          n: ["Маникюр с укреплением и «кошачьим глазом»", "Sơn gel tay, gia cố và mắt mèo", "Manicure with strengthening & cat eye", "보강 + 캣아이 젤 네일"],
+          d: ["Кутикула, укрепление ногтей, гель-лак с магнитным бликом.", "Cắt da, gia cố móng, sơn gel hiệu ứng mắt mèo.", "Cuticle care, nail strengthening and magnetic cat eye gel.", "큐티클 정리, 손톱 보강, 자석 캣아이 젤."] },
+        { id: "cat-hands", p: [200000], img: "cat-hands", pos: "50% 35%",
+          n: ["Маникюр с «кошачьим глазом»", "Sơn gel tay mắt mèo", "Cat eye manicure", "캣아이 젤 네일"],
+          d: ["Кутикула и гель-лак с магнитным бликом, без укрепления.", "Cắt da và sơn gel mắt mèo, không gia cố.", "Cuticle care and cat eye gel, without strengthening.", "큐티클 정리와 캣아이 젤 (보강 제외)."] },
+        { id: "pedi-cat", p: [200000], img: "pedi-cat", pos: "55% 30%",
+          n: ["Педикюр с укреплением и «кошачьим глазом»", "Sơn gel chân, gia cố và mắt mèo", "Pedicure with strengthening & cat eye", "보강 + 캣아이 페디큐어"],
+          d: ["Обработка пальцев ног, укрепление и гель-лак с бликом.", "Cắt da móng chân, gia cố và sơn gel mắt mèo.", "Toe cuticle care, strengthening and cat eye gel.", "발 큐티클 정리, 보강, 캣아이 젤."] },
+        { id: "pedi-strong", p: [170000], img: "pedi-strong", pos: "45% 50%",
+          n: ["Педикюр с укреплением и гель-лаком", "Sơn gel chân và gia cố", "Gel pedicure with strengthening", "보강 젤 페디큐어"],
+          d: ["Обработка пальцев ног, укрепление и однотонный гель-лак.", "Cắt da móng chân, gia cố và sơn gel một màu.", "Toe cuticle care, strengthening and single-colour gel.", "발 큐티클 정리, 보강, 원컬러 젤."] }
+      ] },
+      { view: "cards", title: ["Кутикула и покрытие", "Cắt da và sơn", "Cuticle care & polish", "큐티클 · 컬러"], items: [
+        { id: "gel", p: [150000], img: "gel", pos: "50% 55%",
+          n: ["Маникюр с гель-лаком", "Cắt da và sơn gel", "Gel manicure", "젤 네일"],
+          d: ["Обработка кутикулы и стойкое покрытие гель-лаком.", "Cắt da và sơn gel bền màu.", "Cuticle care and long-wear gel polish.", "큐티클 정리와 오래가는 젤 컬러."] },
+        { id: "cuticle-both", p: [100000, 120000], img: "cuticle-both", pos: "40% 50%",
+          n: ["Кутикула на руках и ногах", "Cắt da tay và chân", "Cuticle care, hands & feet", "손발 큐티클 케어"],
+          d: ["Аккуратная обработка кутикулы на руках и ногах за один визит.", "Cắt da cả tay và chân trong một lần.", "Neat cuticle work on hands and feet in one visit.", "한 번에 손발 큐티클을 깔끔하게."] },
+        { id: "cuticle", p: [50000], img: "cuticle", pos: "50% 65%",
+          n: ["Кутикула и форма без покрытия", "Cắt da, sửa form, không sơn", "Cuticle care & shaping, no polish", "큐티클 · 쉐입 (컬러 없음)"],
+          d: ["Чистая кутикула и ровная форма ногтей, без лака.", "Sạch da, form móng đều, không sơn.", "Clean cuticles and an even nail shape, no polish.", "컬러 없이 큐티클과 손톱 모양만 정리합니다."] },
+        { id: "extension", p: [80000], img: "extension", pos: "50% 30%",
+          n: ["Наращивание ногтей", "Nối móng", "Nail extensions", "네일 연장"],
+          d: ["Длина и форма на выбор: миндаль, квадрат, стилет.", "Chọn độ dài và form: hạnh nhân, vuông, nhọn.", "Pick the length and shape: almond, square or stiletto.", "길이와 모양 선택: 아몬드, 스퀘어, 스틸레토."] }
+      ] },
+      { view: "rows", title: ["Коррекция, дизайн и снятие", "Dặm, trang trí và tháo móng", "Refill, design & removal", "보수 · 아트 · 제거"], items: [
+        { id: "arch", p: [60000], img: "arch", pos: "50% 50%", n: ["Арочное моделирование", "Tạo cầu móng", "Arch building", "아치 조형"], d: ["Выравнивает и укрепляет изгиб ногтя", "Làm móng cong đều và cứng cáp", "Evens and strengthens the nail curve", "손톱 곡선을 고르고 튼튼하게"] },
+        { id: "refill", p: [30000], img: "refill", pos: "50% 55%", n: ["Коррекция наращивания", "Dặm gel / sửa móng nối", "Gel refill / correction", "젤 리필 · 보수"], d: ["Заполнение отросшей части гелем", "Đắp gel phần móng mọc ra", "Fills the grown-out area with gel", "자라난 부분을 젤로 채움"] },
+        { id: "removal", p: [30000, 50000], img: "removal", pos: "50% 45%", n: ["Снятие геля и нарощенных ногтей", "Tháo gel và móng giả", "Gel & extension removal", "젤 · 연장 제거"], d: ["Аккуратно, не повреждая свой ноготь", "Nhẹ nhàng, không hại móng thật", "Careful, without harming your own nail", "자연 손톱 손상 없이"] },
+        { id: "french", p: [80000], img: "french", pos: "45% 55%", n: ["Френч", "French", "French tips", "프렌치"], d: ["Классический или цветной кончик", "Đầu móng cổ điển hoặc màu", "Classic or coloured tip", "클래식 또는 컬러 팁"] },
+        { id: "ombre", p: [50000], img: "ombre", n: ["Омбре", "Ombre", "Ombre", "옴브레"], d: ["Плавный переход цвета", "Chuyển màu mềm mại", "A soft colour fade", "부드러운 그라데이션"] },
+        { id: "mirror", p: [50000], img: "mirror", n: ["Зеркальная втирка", "Tráng gương", "Chrome powder", "미러 파우더"], d: ["Жемчужный или зеркальный блеск", "Ánh ngọc trai hoặc tráng gương", "A pearly or mirror shine", "진주 또는 거울 광택"] },
+        { id: "cateye", p: [60000], img: "cat-hands", n: ["Эффект «кошачий глаз»", "Hiệu ứng mắt mèo", "Cat eye effect", "캣아이 효과"], d: ["Магнитный блик к любому покрытию", "Vệt sáng nam châm cho mọi lớp sơn", "A magnetic streak of light", "자석으로 만드는 빛줄기"] },
+        { id: "design", p: [10000, 50000], img: "work-french", n: ["Дизайн ногтей", "Vẽ móng", "Nail art", "네일 아트"], d: ["Рисунок по вашему фото или идее", "Vẽ theo ảnh hoặc ý tưởng của bạn", "Painted from your photo or idea", "원하는 사진이나 아이디어대로"] },
+        { id: "flowers", p: [20000, 50000], img: "flowers", pos: "50% 50%", n: ["Гелевый цветочный дизайн", "Vẽ hoa gel", "Gel flower design", "젤 플라워 아트"], d: ["Объёмные цветы из геля", "Hoa nổi bằng gel", "Raised gel flowers", "입체 젤 꽃 장식"] },
+        { id: "rhinestones", p: [20000, 50000], img: "rhinestones", n: ["Декор стразами", "Đính đá", "Rhinestones", "큐빅 장식"], d: ["Стразы и объёмные украшения", "Đá và phụ kiện nổi", "Stones and 3D charms", "스톤과 입체 파츠"] },
+        { id: "dots", p: [50000], img: "dots", n: ["Дизайн точками", "Vẽ chấm bi", "Dot design", "도트 아트"], d: ["Горошек и точечные узоры", "Chấm bi và hoạ tiết chấm", "Polka dots and dot patterns", "도트 패턴"] },
+        { id: "flash", p: [50000], img: "flash", pos: "55% 50%", n: ["Блёстки и flash-декор", "Nhũ / flash", "Glitter & flash decor", "글리터 · 플래시"], d: ["Сияние, заметное на свету и на фото", "Lấp lánh dưới đèn và khi chụp ảnh", "Sparkle that shows in light and photos", "조명과 사진에서 빛나는 반짝임"] },
+        { id: "stickers", p: [10000, 20000], img: "stickers", pos: "55% 60%", n: ["Наклейки", "Dán sticker", "Stickers & decals", "스티커"], d: ["Готовые принты и узоры", "Hoạ tiết dán sẵn", "Ready-made prints and patterns", "프린트 데칼"] }
+      ] }
+    ]
+  },
+  {
+    id: "lashes", photo: "lash-lam",
+    title: ["Ресницы", "Mi", "Lashes", "속눈썹"],
+    note: ["Выразительный взгляд и естественная красота", "Ánh mắt cuốn hút, vẻ đẹp tự nhiên", "An expressive look, naturally", "자연스럽고 또렷한 눈매"],
+    groups: [{ view: "cards", items: [
+      { id: "lash-ext", p: [250000, 350000], img: "lash-ext", pos: "55% 50%",
+        n: ["Наращивание ресниц", "Nối mi", "Lash extensions", "속눈썹 연장"],
+        d: ["Объём и изгиб по выбранному эффекту, цена зависит от него.", "Độ dày và độ cong theo kiểu bạn chọn, giá theo kiểu.", "Volume and curl to the effect you choose; price depends on it.", "원하는 볼륨과 컬, 스타일에 따라 가격이 다릅니다."] },
+      { id: "lash-lam", p: [150000, 200000], img: "lash-lam",
+        n: ["Ламинирование ресниц", "Uốn mi collagen", "Lash lamination", "속눈썹 펌"],
+        d: ["Приподнимает и подкручивает свои ресницы.", "Nâng và uốn cong mi thật.", "Lifts and curls your natural lashes.", "본래 속눈썹을 올려 컬을 만듭니다."] },
+      { id: "lash-fix", p: [150000], img: "lash-fix", pos: "50% 30%",
+        n: ["Коррекция ресниц", "Dặm mi", "Lash refill", "속눈썹 리터치"],
+        d: ["Восполняет выпавшие ресницы после наращивания.", "Bổ sung mi đã rụng sau khi nối.", "Replaces lashes lost since your extensions.", "연장 후 빠진 부분을 채웁니다."] }
+    ] }]
+  },
+  {
+    id: "extra", photo: "foot-bath",
+    title: ["Дополнительные услуги", "Dịch vụ thêm", "More care", "추가 서비스"],
+    short: ["Ещё услуги", "Dịch vụ thêm", "More care", "추가 서비스"],
+    note: ["Полный уход и спокойный отдых", "Chăm sóc trọn vẹn, thư giãn hoàn toàn", "Complete care and full relaxation", "온전한 휴식과 케어"],
+    groups: [{ view: "cards", items: [
+      { id: "foot-bath", p: [100000, 120000], img: "foot-bath", pos: "50% 55%",
+        n: ["Травяная ванночка для ног и обработка пяток", "Ngâm chân thảo dược và chà gót", "Herbal foot bath & heel care", "허브 족욕 + 뒤꿈치 케어"],
+        d: ["Тёплая ванна с травами и гладкие пятки после обработки.", "Ngâm chân thảo mộc ấm, gót chân mịn màng.", "A warm herbal soak and smooth heels afterwards.", "따뜻한 허브 족욕 후 매끈한 뒤꿈치."] },
+      { id: "wax-legs", p: [90000], img: "wax-legs", pos: "50% 55%",
+        n: ["Восковая депиляция рук или ног", "Wax lông tay / chân", "Arm or leg waxing", "팔 · 다리 왁싱"],
+        d: ["Гладкая кожа на несколько недель.", "Da mịn trong vài tuần.", "Smooth skin for weeks.", "몇 주간 매끈한 피부."] },
+      { id: "wax-underarm", p: [60000], img: "wax-underarm", pos: "55% 45%",
+        n: ["Восковая депиляция подмышек", "Wax nách", "Underarm waxing", "겨드랑이 왁싱"],
+        d: ["Быстрое и аккуратное удаление волос воском.", "Wax nhanh và gọn.", "Quick, tidy hair removal with wax.", "빠르고 깔끔한 왁스 제모."] }
+    ] }]
+  }
+];
+
+/* Слайды первого экрана: фото, подпись, категория, цена «от» */
+window.SLIDES = [
+  { img: "hero-hair", pos: "40% 70%", cat: "hair", from: 69000, label: ["Мытьё головы", "Gội đầu", "Head spa", "헤드 스파"] },
+  { img: "hero-nails", pos: "50% 40%", cat: "nails", from: 50000, label: ["Маникюр", "Nail", "Manicure", "네일"] },
+  { img: "hero-face", pos: "40% 40%", cat: "hair", from: 15000, label: ["Уход за лицом", "Chăm sóc da mặt", "Face care", "페이스 케어"] },
+  { img: "hero-lash", pos: "58% 50%", cat: "lashes", from: 150000, label: ["Ресницы", "Mi", "Lashes", "속눈썹"] },
+  { img: "hero-pedi", pos: "60% 50%", cat: "nails", from: 170000, label: ["Педикюр", "Nail chân", "Pedicure", "페디큐어"] }
+];
+
+window.LANGS = ["ru", "vi", "en", "ko"];
+
+/* [ru, vi, en, ko] */
+window.T = {
+  pageTitle: ["Nail & Spa Hao Aura — маникюр, ресницы и уход за волосами в Нячанге", "Nail & Spa Hao Aura — làm nail, nối mi, gội dưỡng sinh tại Nha Trang", "Nail & Spa Hao Aura — nails, lashes and hair spa in Nha Trang", "Nail & Spa Hao Aura — 나트랑 네일 · 속눈썹 · 헤어 스파"],
+  navServices: ["Услуги и цены", "Bảng giá", "Prices", "가격표"],
+  navSalon: ["Салон", "Không gian", "Salon", "살롱"],
+  navReviews: ["Отзывы", "Đánh giá", "Reviews", "후기"],
+  navContacts: ["Контакты", "Liên hệ", "Contacts", "연락처"],
+  book: ["Записаться", "Đặt lịch", "Book", "예약"],
+  heroTitle: ["Красивее с каждым днём", "Đẹp hơn mỗi ngày", "Beauty, every day", "매일 더 아름답게"],
+  heroLead: ["Маникюр и педикюр, ресницы, уход за волосами и кожей головы — спокойный салон в Нячанге.", "Làm nail, nối mi, gội đầu dưỡng sinh — tiệm nhỏ yên tĩnh tại Nha Trang.", "Manicure and pedicure, lashes and head spa in a calm Nha Trang salon.", "네일 · 페디큐어, 속눈썹, 헤드 스파. 나트랑의 편안한 살롱."],
+  heroBook: ["Записаться онлайн", "Đặt lịch online", "Book online", "온라인 예약"],
+  heroPrices: ["Услуги и цены", "Xem bảng giá", "See prices", "가격 보기"],
+  inGoogle: ["отзыва в Google", "đánh giá Google", "Google reviews", "구글 후기"],
+  openNow: ["Сейчас открыто", "Đang mở cửa", "Open now", "영업 중"],
+  closedNow: ["Сейчас закрыто", "Đã đóng cửa", "Closed now", "영업 종료"],
+  daily: ["Ежедневно", "Hàng ngày", "Daily", "매일"],
+  city: ["Нячанг", "Nha Trang", "Nha Trang", "나트랑"],
+  servicesTitle: ["Услуги и цены", "Dịch vụ và giá", "Services & prices", "서비스 · 가격"],
+  servicesLead: ["Нажмите «Выбрать» у нужных процедур, потом «Записаться» сверху справа.", "Bấm «Chọn» ở dịch vụ bạn muốn, rồi bấm «Đặt lịch» ở góc trên bên phải.", "Tap “Add” on what you want, then “Book” at the top right.", "원하는 시술의 ‘선택’을 누른 뒤 오른쪽 위 ‘예약’을 눌러주세요."],
+  add: ["Выбрать", "Chọn", "Add", "선택"],
+  added: ["Выбрано", "Đã chọn", "Added", "선택됨"],
+  zoom: ["Посмотреть фото", "Xem ảnh", "View photo", "사진 보기"],
+  bookingTitle: ["Ваша запись", "Lịch hẹn của bạn", "Your booking", "예약 정보"],
+  emptyCart: ["Процедуры ещё не выбраны.", "Bạn chưa chọn dịch vụ.", "No services chosen yet.", "선택한 시술이 없습니다."],
+  chooseServices: ["Выбрать процедуры", "Chọn dịch vụ", "Choose services", "시술 고르기"],
+  total: ["Итого", "Tổng cộng", "Total", "합계"],
+  day: ["День", "Ngày", "Day", "날짜"],
+  today: ["Сегодня", "Hôm nay", "Today", "오늘"],
+  tomorrow: ["Завтра", "Ngày mai", "Tomorrow", "내일"],
+  otherDay: ["Другая дата", "Ngày khác", "Other date", "다른 날짜"],
+  time: ["Время", "Giờ", "Time", "시간"],
+  pickTime: ["Выберите время", "Chọn giờ", "Choose a time", "시간을 선택하세요"],
+  noTimeToday: ["На сегодня запись закончилась", "Hôm nay đã hết giờ", "No slots left today", "오늘은 마감되었습니다"],
+  guests: ["Сколько гостей", "Số khách", "Guests", "인원"],
+  name: ["Ваше имя", "Tên của bạn", "Your name", "이름"],
+  contact: ["Телефон или Zalo", "Số điện thoại hoặc Zalo", "Phone or Zalo", "전화번호 또는 Zalo"],
+  comment: ["Комментарий (по желанию)", "Ghi chú (không bắt buộc)", "Notes (optional)", "요청사항 (선택)"],
+  submit: ["Записаться", "Đặt lịch", "Book now", "예약하기"],
+  errService: ["Выберите хотя бы одну процедуру", "Hãy chọn ít nhất một dịch vụ", "Choose at least one service", "시술을 하나 이상 선택하세요"],
+  errDate: ["Выберите день не раньше сегодняшнего", "Chọn ngày từ hôm nay trở đi", "Pick today or a later date", "오늘 이후 날짜를 선택하세요"],
+  errTime: ["Выберите время", "Chọn giờ", "Choose a time", "시간을 선택하세요"],
+  errName: ["Напишите, как к вам обращаться", "Vui lòng nhập tên", "Please enter your name", "이름을 입력하세요"],
+  errContact: ["Напишите номер телефона", "Vui lòng nhập số điện thoại", "Please enter a phone number", "전화번호를 입력하세요"],
+  readyTitle: ["Заявка готова", "Phiếu đặt lịch đã sẵn sàng", "Your request is ready", "예약 내용이 준비되었습니다"],
+  readyLead: ["Отправьте её салону: текст скопируется, останется вставить его в чат Zalo.", "Gửi cho tiệm: nội dung được sao chép, bạn chỉ cần dán vào Zalo.", "Send it to the salon: the text is copied, just paste it into Zalo.", "살롱에 보내주세요. 내용이 복사되니 Zalo 채팅에 붙여넣으면 됩니다."],
+  sendZalo: ["Отправить в Zalo", "Gửi qua Zalo", "Send via Zalo", "Zalo로 보내기"],
+  call: ["Позвонить", "Gọi điện", "Call", "전화하기"],
+  copy: ["Скопировать текст", "Sao chép", "Copy text", "내용 복사"],
+  copied: ["Текст скопирован", "Đã sao chép", "Copied", "복사되었습니다"],
+  copyFail: ["Выделите текст и скопируйте вручную", "Hãy bôi đen và sao chép thủ công", "Select the text and copy it manually", "텍스트를 직접 선택해 복사하세요"],
+  close: ["Закрыть", "Đóng", "Close", "닫기"],
+  remove: ["Убрать", "Xoá", "Remove", "삭제"],
+  sameForAll: ["Сумма посчитана так: каждому гостю все выбранные процедуры.", "Tổng tiền tính mỗi khách làm tất cả dịch vụ đã chọn.", "The total assumes every guest has all the chosen services.", "선택한 시술을 모든 손님이 받는 기준의 금액입니다."],
+  msgHello: ["Здравствуйте! Хочу записаться в Hao Aura.", "Xin chào! Mình muốn đặt lịch tại Hao Aura.", "Hello! I'd like to book at Hao Aura.", "안녕하세요! Hao Aura 예약하고 싶습니다."],
+  msgServices: ["Услуги", "Dịch vụ", "Services", "시술"],
+  msgGuests: ["Гостей", "Số khách", "Guests", "인원"],
+  msgName: ["Имя", "Tên", "Name", "이름"],
+  salonTitle: ["Наш салон и работы", "Không gian và mẫu nail của tiệm", "Our salon and work", "살롱 · 작업"],
+  salonLead: ["Живые снимки из салона. Свежие дизайны — в Instagram.", "Ảnh thật tại tiệm. Mẫu mới nhất có trên Instagram.", "Real shots from the salon. New designs are on Instagram.", "살롱의 실제 사진입니다. 최신 디자인은 인스타그램에서."],
+  openInstagram: ["Открыть Instagram", "Xem Instagram", "Open Instagram", "인스타그램 보기"],
+  capHall: ["Зал маникюра", "Khu làm nail", "Manicure room", "네일 공간"],
+  capDesk: ["Палитра и ресепшен", "Quầy lễ tân và bảng màu", "Reception and colour wall", "리셉션 · 컬러 월"],
+  capPedi: ["Кресла для педикюра", "Khu làm chân", "Pedicure chairs", "페디큐어 좌석"],
+  capBows: ["Объёмный дизайн с бантиками", "Mẫu nơ 3D", "3D bow design", "3D 리본 아트"],
+  capFrench: ["Цветной френч", "French màu", "Colour French", "컬러 프렌치"],
+  reviewsTitle: ["Гости ставят пять из пяти", "Khách chấm 5 trên 5", "Guests rate us five out of five", "손님 평점 5점 만점"],
+  reviewsLead: ["Что чаще всего пишут в отзывах", "Điều khách hay nhắc đến", "What reviews mention most", "후기에서 자주 언급되는 점"],
+  review1: ["Аккуратный маникюр: покрытие под самую кутикулу и ровная форма", "Làm móng tỉ mỉ: sơn sát viền da, form đều", "Neat manicure: polish right up to the cuticle, even shape", "큐티클 라인까지 깔끔한 컬러와 고른 쉐입"],
+  review2: ["Приветливая хозяйка и внимательные, вежливые мастера", "Chủ tiệm thân thiện, thợ nhẹ nhàng, chu đáo", "A welcoming owner and attentive, polite staff", "친절한 사장님과 세심한 직원들"],
+  review3: ["Честные цены без туристической наценки", "Giá hợp lý, không chặt khách du lịch", "Fair prices with no tourist markup", "관광객 바가지 없는 합리적인 가격"],
+  readReviews: ["Читать все отзывы в Google", "Xem tất cả đánh giá trên Google", "Read all reviews on Google", "구글에서 모든 후기 보기"],
+  contactsTitle: ["Как нас найти", "Địa chỉ tiệm", "Find us", "오시는 길"],
+  address: ["Адрес", "Địa chỉ", "Address", "주소"],
+  phone: ["Телефон", "Điện thoại", "Phone", "전화"],
+  hours: ["Часы работы", "Giờ mở cửa", "Opening hours", "영업시간"],
+  route: ["Построить маршрут", "Chỉ đường", "Get directions", "길찾기"],
+  weServe: ["Принимаем гостей из Вьетнама, России и Кореи.", "Phục vụ khách Việt, Nga và Hàn.", "We welcome Vietnamese, Russian and Korean guests.", "베트남 · 러시아 · 한국 손님을 환영합니다."],
+  demoNote: ["Демо-версия сайта. Фото процедур иллюстративные, цены — по прайс-листу салона.", "Bản demo. Ảnh dịch vụ mang tính minh hoạ, giá theo bảng giá của tiệm.", "Demo version. Service photos are illustrative; prices follow the salon's price list.", "데모 버전입니다. 시술 사진은 예시이며 가격은 살롱 가격표 기준입니다."]
+};
