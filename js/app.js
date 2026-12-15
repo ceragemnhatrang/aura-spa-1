@@ -29,6 +29,11 @@
 
   var num = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); };
   var price = function (p) { return p.length > 1 ? num(p[0]) + "–" + num(p[1]) + " ₫" : num(p[0]) + " ₫"; };
+  /* цена + единица («/bộ», «/ngón», «(tùy dáng mi)») */
+  var priceOf = function (it) {
+    var u = it.u ? tr(it.u) : "";
+    return price(it.p) + (u ? (u.charAt(0) === "(" ? " " : "") + u : "");
+  };
   var fromText = function (n) {
     var v = num(n) + " ₫";
     return [ "от " + v, "từ " + v, "from " + v, v + "부터" ][li()];
@@ -103,7 +108,13 @@
     var body = el("div", "info");
     body.appendChild(el("h5", "", tr(it.n)));
     body.appendChild(el("p", "desc", tr(it.d)));
-    body.appendChild(el("p", "price", price(it.p)));
+    if (it.inc) {
+      if (it.incNote) body.appendChild(el("p", "inc-note", tr(it.incNote)));
+      var inc = el("ul", "inc");
+      tr(it.inc).forEach(function (s) { inc.appendChild(el("li", "", s)); });
+      body.appendChild(inc);
+    }
+    body.appendChild(el("p", "price", priceOf(it)));
     var b = el("button", "pick");
     b.type = "button";
     b.dataset.pick = it.id;
@@ -167,7 +178,7 @@
       x.type = "button";
       x.dataset.pick = id;
       x.setAttribute("aria-label", t("remove") + ": " + tr(it.n));
-      row.append(el("span", "", tr(it.n)), el("b", "", price(it.p)), x);
+      row.append(el("span", "", tr(it.n)), el("b", "", priceOf(it)), x);
       list.appendChild(row);
     });
     $("#cartEmpty").hidden = cart.length > 0;
@@ -212,7 +223,7 @@
     $("#viewerImg").alt = tr(it.n);
     $("#viewerName").textContent = tr(it.n);
     $("#viewerDesc").textContent = tr(it.d);
-    $("#viewerPrice").textContent = price(it.p);
+    $("#viewerPrice").textContent = priceOf(it);
     $("#viewerClose").setAttribute("aria-label", t("close"));
     syncViewer();
     viewer.showModal();
@@ -294,7 +305,7 @@
     var lines = [t("msgHello"), "", t("msgServices") + ":"];
     cart.forEach(function (id) { var n = byId[id].n;
       /* вьетнамское название — чтобы мастер понял заявку на любом языке */
-      lines.push("• " + tr(n) + (lang === "vi" ? "" : " (" + n[1] + ")") + " — " + price(byId[id].p)); });
+      lines.push("• " + tr(n) + (lang === "vi" ? "" : " (" + n[1] + ")") + " — " + priceOf(byId[id])); });
     lines.push("", t("total") + (guests > 1 ? " (×" + guests + ")" : "") + ": " + totalText(), t("day") + ": " + d, t("time") + ": " + timeSelect.value,
       t("msgGuests") + ": " + guests, t("msgName") + ": " + f.namedItem("name").value.trim(), t("contact") + ": " + f.contact.value.trim());
     if (f.comment.value.trim()) lines.push(t("comment").replace(/\s*\(.*\)/, "") + ": " + f.comment.value.trim());
