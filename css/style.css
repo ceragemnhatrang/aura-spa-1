@@ -132,6 +132,11 @@ body:lang(ko) { word-break: keep-all; }
 .card h5 { font-size: 16px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .desc { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin: 6px 0 12px; }
 .price { margin-top: auto; font: 700 15px/1.35 var(--head); color: var(--teal-dark); font-variant-numeric: tabular-nums; }
+/* Состав комбо */
+.inc-note { font-size: 13px; font-weight: 700; color: var(--teal-dark); margin: 0 0 6px; }
+.inc { list-style: none; display: grid; gap: 4px; margin: 0 0 12px; }
+.inc li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.4; }
+.inc li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
 .pick { min-height: 44px; border-radius: 99px; border: 1px solid var(--teal); background: transparent; color: var(--teal-dark); font-weight: 700; font-size: 14px; }
 .pick:hover { background: var(--mint); }
 .pick-label::before { content: "+ "; }
@@ -164,6 +169,7 @@ body:lang(ko) { word-break: keep-all; }
   .card h5 { font-size: 14px; }
   .desc { font-size: 12.5px; line-height: 1.45; margin: 5px 0 8px; }
   .price { font-size: 13px; }
+  .inc-note, .inc li { font-size: 12.5px; }
   .card .pick { min-height: 40px; font-size: 13px; }
   .row { grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; padding-right: 8px; }
   .row .pic { width: 84px; height: 84px; }
